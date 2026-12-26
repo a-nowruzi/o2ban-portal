@@ -8,5 +8,5 @@ RUN dotnet publish -c Release -o /out
 FROM mcr.microsoft.com/dotnet/aspnet:10.0
 WORKDIR /app
 COPY --from=build /out .
-EXPOSE 8080
+EXPOSE 8086
 ENTRYPOINT ["dotnet","MarketResearchPortal.Web.dll"]

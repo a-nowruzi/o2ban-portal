@@ -3,6 +3,6 @@ services:
     build: .
     restart: unless-stopped
     environment:
-      ASPNETCORE_URLS: http://+:8080
+      ASPNETCORE_URLS: http://+:8086
     ports:
-      - "8080:8080"
+      - "8086:8086"
