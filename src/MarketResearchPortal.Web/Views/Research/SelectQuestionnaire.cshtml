@@ -1,0 +1,1 @@
+@{ViewData["Title"]="پرسشنامه‌ها";}<section class="panel"><h1>پرسشنامه‌های مرتبط با سمت شما</h1>@foreach(var q in Model){<article class="card"><h2>@q.Title</h2><p>@q.Description</p><a class="btn" href="/Research/Fill/@q.Id?token=@ViewBag.Token">شروع پرسشنامه</a></article>}</section>

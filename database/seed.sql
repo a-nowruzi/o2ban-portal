@@ -1,0 +1,23 @@
+USE market_research;
+INSERT INTO SeniorityLevels VALUES('expert','کارشناس',1,1),('supervisor','سرپرست',2,1),('manager','مدیر',3,1),('executive','مدیر ارشد / مدیرعامل',4,1);
+INSERT INTO JobRoles VALUES
+('purchase-specialist','کارشناس خرید','Buyer',1,1),('purchase-manager','مدیر خرید','Buyer',2,1),('supply-specialist','کارشناس تأمین','Buyer',3,1),('supply-manager','مدیر تأمین','Buyer',4,1),('commercial-manager','مدیر بازرگانی','Buyer',5,1),('scm-manager','مدیر زنجیره تأمین','Buyer',6,1),('supplier-sales','کارشناس فروش تأمین‌کننده','Supplier',7,1),('supplier-sales-manager','مدیر فروش تأمین‌کننده','Supplier',8,1),('supplier-ceo','مدیرعامل شرکت تأمین‌کننده','Supplier',9,1),('logistics-manager','مدیر انبار و لجستیک','Operations',10,1),('quality-specialist','کارشناس کنترل کیفیت','Quality',11,1),('quality-manager','مدیر کیفیت','Quality',12,1),('contract-specialist','کارشناس قراردادها و مناقصات','Commercial',13,1),('executive','مدیر ارشد / مدیرعامل سازمان خریدار','Executive',14,1);
+INSERT INTO ResearchDomains(Code,Title,Description,SortOrder) VALUES
+('planning','برنامه‌ریزی خرید','نیازسنجی و بودجه',1),('supplier-discovery','شناسایی تأمین‌کننده','کشف منابع مناسب',2),('supplier-validation','ارزیابی و اعتبارسنجی','توانمندی و شواهد',3),('rfq','استعلام و RFQ','ارسال درخواست و دریافت پیشنهاد',4),('evaluation','ارزیابی پیشنهادها','مقایسه قیمت و شرایط',5),('contracts','مذاکره و قرارداد','تعهدات و شرایط پرداخت',6),('orders','سفارش‌گذاری','ثبت و کنترل سفارش',7),('inventory','موجودی و ظرفیت','موجودی و ظرفیت عرضه',8),('delivery','تحویل و لجستیک','زمان تحویل و مغایرت',9),('quality','کیفیت و عملکرد','کیفیت و ارزیابی',10),('risk','مدیریت ریسک','وابستگی و ریسک تأمین',11),('technology','فناوری و داده','سیستم‌ها و گزارش‌گیری',12);
+INSERT INTO Questionnaires(Code,Title,Description,VersionNo,Status,SortOrder) VALUES('BUYER_CORE_V1','شناخت فرایند خرید سازمانی','تجربه واقعی خرید، ارزیابی تأمین‌کننده، استعلام و تحویل.',1,'Published',1),('SUPPLIER_CORE_V1','شناخت چالش‌های تأمین‌کنندگان','جذب مشتری سازمانی، دریافت درخواست و ارائه پیشنهاد.',1,'Published',2);
+INSERT INTO QuestionnaireRoleTargets(QuestionnaireId,JobRoleCode) SELECT 1,Code FROM JobRoles WHERE GroupCode<>'Supplier';
+INSERT INTO QuestionnaireRoleTargets(QuestionnaireId,JobRoleCode) SELECT 2,Code FROM JobRoles WHERE GroupCode='Supplier';
+INSERT INTO Questions(Code,DomainId,QuestionText,HelpText,AnswerType,IsRequired,ResearchObjective) VALUES
+('BUY_001',1,'آخرین درخواست خریدی که از ابتدا تا تحویل مدیریت کردید را مرحله‌به‌مرحله توضیح می‌دهید؟','روی یک نمونه واقعی تمرکز کنید.','text',1,'شناخت جریان واقعی خرید'),
+('BUY_002',2,'در آخرین موردی که به تأمین‌کننده جدید نیاز داشتید، چگونه گزینه‌ها را شناسایی کردید؟','منابع اطلاعاتی و زمان صرف‌شده را مشخص کنید.','text',1,'کشف دشواری شناسایی'),
+('BUY_003',3,'در آخرین ارزیابی تأمین‌کننده جدید، چه اطلاعاتی را نتوانستید به‌سادگی تأیید کنید؟','در صورت امکان نمونه مشخص بیان کنید.','text',1,'کشف شکاف اعتبارسنجی'),
+('BUY_004',4,'در سه ماه گذشته چند درخواست استعلام به دلیل ناقص بودن مشخصات نیازمند رفت‌وبرگشت شده است؟','عدد تقریبی را وارد کنید.','number',1,'اندازه‌گیری اصطکاک RFQ'),
+('BUY_005',5,'در آخرین مقایسه پیشنهادها، کدام معیارها تصمیم‌گیری را دشوار کردند؟','برای مثال قیمت کل، کیفیت، تحویل و پرداخت.','text',1,'شناخت دشواری مقایسه'),
+('BUY_006',9,'آخرین تأخیر یا مغایرت مهم در تحویل چه پیامدی برای سازمان داشت؟','اثر بر هزینه یا عملیات را شرح دهید.','text',1,'اندازه‌گیری پیامد تحویل'),
+('SUP_001',2,'آخرین مشتری سازمانی جدید شما از چه مسیری با شرکتتان آشنا شد؟','مسیر واقعی جذب مشتری را شرح دهید.','text',1,'شناخت کانال جذب'),
+('SUP_002',4,'در سه ماه گذشته چند درخواست قیمت دریافت کردید که اطلاعات کافی برای تهیه پیشنهاد نداشت؟','عدد تقریبی را وارد کنید.','number',1,'اندازه‌گیری کیفیت RFQ'),
+('SUP_003',3,'در آخرین مذاکره با خریدار جدید، برای اثبات توانمندی شرکت چه مدارکی ارائه کردید؟','مشخص کنید کدام شواهد درخواست شد.','text',1,'شناخت موانع اعتماد'),
+('SUP_004',4,'در آخرین موردی که برای تهیه پیشنهاد زمان گذاشتید اما به سفارش نرسیدید، چه اتفاقی افتاد؟','یک نمونه واقعی و علت را توضیح دهید.','text',1,'کشف هزینه فرصت'),
+('SUP_005',8,'چگونه موجودی یا ظرفیت قابل تعهد شرکت را به خریدار اعلام و به‌روز می‌کنید؟','ابزار و تناوب به‌روزرسانی را بیان کنید.','text',1,'شناخت دقت ظرفیت');
+INSERT INTO QuestionnaireQuestions(QuestionnaireId,QuestionId,SortOrder) SELECT 1,Id,Id FROM Questions WHERE Code LIKE 'BUY_%';
+INSERT INTO QuestionnaireQuestions(QuestionnaireId,QuestionId,SortOrder) SELECT 2,Id,Id FROM Questions WHERE Code LIKE 'SUP_%';
