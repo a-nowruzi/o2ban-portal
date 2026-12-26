@@ -1,1 +1,30 @@
-@{ViewData["Title"]="شروع پژوهش";var roles=ViewBag.Roles;}<section class="panel"><h1>اطلاعات اولیه</h1><p>سمت و سطح سازمانی را انتخاب کنید تا پرسشنامه مرتبط نمایش داده شود.</p><form method="post">@Html.AntiForgeryToken()<label>نام و نام خانوادگی</label><input name="fullName" required maxlength="120"><label>نام سازمان (اختیاری)</label><input name="organization" maxlength="160"><label>سمت شغلی</label><select name="role" required><option value="">انتخاب کنید</option>@foreach(var r in roles){<option value="@r.Code">@r.Title</option>}</select><label>سطح سازمانی</label><select name="seniority" required><option value="">انتخاب کنید</option><option value="expert">کارشناس</option><option value="supervisor">سرپرست</option><option value="manager">مدیر</option><option value="executive">مدیر ارشد / مدیرعامل</option></select><label>حوزه فعالیت (اختیاری)</label><input name="industry"><label class="inline"><input type="checkbox" name="consent" value="true" required> با استفاده پژوهشی از پاسخ‌ها موافقم.</label><button class="btn">ادامه</button></form></section>
+@model IReadOnlyList<JobRoleOption>
+@{ ViewData["Title"] = "شروع پژوهش"; }
+<section class="panel">
+    <h1>اطلاعات اولیه</h1>
+    <p>سمت و سطح سازمانی را انتخاب کنید تا پرسشنامه مرتبط نمایش داده شود.</p>
+    @if (ViewBag.PageError != null) { <div class="notice error">@ViewBag.PageError</div> }
+    <div asp-validation-summary="All" class="notice error"></div>
+    <form method="post" action="/Research/Start">
+        @Html.AntiForgeryToken()
+        <label for="fullName">نام و نام خانوادگی</label>
+        <input id="fullName" name="FullName" required maxlength="120" autocomplete="name">
+        <label for="organization">نام سازمان (اختیاری)</label>
+        <input id="organization" name="Organization" maxlength="160">
+        <label for="role">سمت شغلی</label>
+        <select id="role" name="Role" required>
+            <option value="">انتخاب کنید</option>
+            @foreach (var role in Model) { <option value="@role.Code">@role.Title</option> }
+        </select>
+        <label for="seniority">سطح سازمانی</label>
+        <select id="seniority" name="Seniority" required>
+            <option value="">انتخاب کنید</option>
+            <option value="expert">کارشناس</option><option value="supervisor">سرپرست</option>
+            <option value="manager">مدیر</option><option value="executive">مدیر ارشد / مدیرعامل</option>
+        </select>
+        <label for="industry">حوزه فعالیت (اختیاری)</label>
+        <input id="industry" name="Industry" maxlength="120">
+        <label class="inline"><input type="checkbox" name="Consent" value="true" required> با استفاده پژوهشی از پاسخ‌ها موافقم.</label>
+        <button class="btn" type="submit">ادامه</button>
+    </form>
+</section>

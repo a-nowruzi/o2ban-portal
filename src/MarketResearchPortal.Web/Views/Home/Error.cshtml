@@ -1,0 +1,7 @@
+@{ ViewData["Title"] = "خطای سامانه"; }
+<section class="panel">
+    <h1>خطایی در پردازش درخواست رخ داد</h1>
+    <p>درخواست شما با موفقیت پردازش نشد. لطفاً چند لحظه بعد دوباره تلاش کنید.</p>
+    @if (ViewBag.RequestId != null) { <p class="muted">شناسه پیگیری: @ViewBag.RequestId</p> }
+    <a class="btn" href="/">بازگشت به صفحه اصلی</a>
+</section>
