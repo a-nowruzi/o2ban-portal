@@ -1,13 +1,27 @@
 # سامانه تحقیقات بازار - نسخه آغازین
 
-رابط فارسی و راست‌چین، ASP.NET Core MVC روی .NET 10، MariaDB 11.4، Dapper و Docker Compose.
+رابط فارسی و راست‌چین، ASP.NET Core MVC روی .NET 10، MariaDB خارجی، Dapper و Docker Compose.
 
-## اجرا
-1. `.env.example` را به `.env` کپی کنید و رمزهای قوی بگذارید.
-2. اجرا: `docker compose up --build`
-3. سایت: `http://localhost:8080`
+## تنظیم اتصال به MariaDB سرور
 
-پورت دیتابیس از میزبان 3307 است. درون شبکه Docker روی 3306 در دسترس است.
+این پروژه دیتابیس MariaDB را داخل Docker اجرا نمی‌کند؛ برنامه به MariaDB نصب‌شده روی سرور یا یک میزبان جداگانه متصل می‌شود.
+
+1. فایل `src/MarketResearchPortal.Web/appsettings.json` را باز کنید.
+2. مقدار `ConnectionStrings:Default` را با آدرس و مشخصات MariaDB خودتان تنظیم کنید:
+   - `Server`: آدرس IP یا hostname دیتابیس (از داخل کانتینر قابل دسترسی باشد؛ `localhost` معمولاً درست نیست).
+   - `Port`: پورت MariaDB، معمولاً `3306`.
+   - `Database`: نام دیتابیس.
+   - `User` و `Password`: کاربر و رمز دیتابیس.
+3. مطمئن شوید کاربر MariaDB اجازه اتصال از IP/شبکه کانتینر سرور را دارد و پورت دیتابیس در فایروال فقط برای مبدأهای لازم باز است.
+4. در Coolify پروژه را Deploy کنید. برنامه روی پورت `8080` گوش می‌دهد.
+
+نمونه قالب اتصال:
+
+`Server=YOUR_DB_HOST;Port=3306;Database=market_research;User=YOUR_DB_USER;Password=YOUR_DB_PASSWORD;CharSet=utf8mb4;`
+
+## ایجاد ساختار دیتابیس
+
+فایل‌های `database/schema.sql` و `database/seed.sql` دیگر به‌صورت خودکار هنگام Deploy اجرا نمی‌شوند. آن‌ها را یک‌بار روی MariaDB مقصد اجرا کنید (ابتدا schema و سپس seed).
 
 ## اجزای فعلی
 - فرم ورود عمومی نام، سازمان، سمت و سطح سازمانی
