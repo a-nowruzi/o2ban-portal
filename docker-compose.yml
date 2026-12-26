@@ -1,27 +1,10 @@
 services:
-  db:
-    image: mariadb:11.4
-    restart: unless-stopped
-    environment:
-      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-ChangeRoot_123!}
-      MARIADB_DATABASE: market_research
-      MARIADB_USER: market_user
-      MARIADB_PASSWORD: ${DB_PASSWORD:-ChangeApp_123!}
-    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
-    ports: ["3307:3306"]
-    volumes: [dbdata:/var/lib/mysql, ./database/schema.sql:/docker-entrypoint-initdb.d/01.sql:ro, ./database/seed.sql:/docker-entrypoint-initdb.d/02.sql:ro]
-    healthcheck:
-      test: ["CMD","healthcheck.sh","--connect","--innodb_initialized"]
-      interval: 10s
-      timeout: 5s
-      retries: 10
   web:
     build: .
     depends_on:
       db: {condition: service_healthy}
     environment:
       ASPNETCORE_URLS: http://+:8080
-      ConnectionStrings__Default: "Server=db;Port=3306;Database=market_research;User=market_user;Password=${DB_PASSWORD:-ChangeApp_123!};CharSet=utf8mb4;"
     ports: ["8080:8080"]
 volumes:
   dbdata:
