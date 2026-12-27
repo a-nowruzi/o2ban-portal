@@ -153,7 +153,6 @@ public sealed class ResearchController(ResearchDbContext db, ILogger<ResearchCon
         if (questionnaireId <= 0 || string.IsNullOrWhiteSpace(token))
             return BadRequest("اطلاعات ارسال‌شده معتبر نیست.");
 
-        await using var transaction = await db.Database.BeginTransactionAsync();
         try
         {
             var participant = await db.Participants.SingleOrDefaultAsync(x => x.PublicToken == token);
@@ -197,14 +196,16 @@ public sealed class ResearchController(ResearchDbContext db, ILogger<ResearchCon
             }
 
             db.Responses.Add(response);
+            // A single SaveChangesAsync is transactional for relational providers.
+            // Avoid an explicit transaction because EnableRetryOnFailure is configured.
             await db.SaveChangesAsync();
-            await transaction.CommitAsync();
             return View("ThankYou");
         }
         catch (Exception ex)
         {
-            await transaction.RollbackAsync();
-            logger.LogError(ex, "Unable to submit answers for questionnaire {QuestionnaireId}.", questionnaireId);
+            logger.LogError(ex,
+                "Unable to submit answers for questionnaire {QuestionnaireId}. ExceptionType: {ExceptionType}. InnerException: {InnerException}",
+                questionnaireId, ex.GetType().FullName, ex.InnerException?.ToString());
             Response.StatusCode = StatusCodes.Status503ServiceUnavailable;
             return View("DatabaseError");
         }
