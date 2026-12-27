@@ -12,7 +12,7 @@
             @foreach (var q in items)
             {
                 <fieldset>
-                    <legend>@q.QuestionText @if (q.IsRequired) { <span class="required">*</span> }</legend>
+                    <legend>@q.QuestionText @if (q.IsRequired) { <span class="required">*</span> }</legend>\n                    @if (!string.IsNullOrWhiteSpace(q.HelpText)) { <p class="muted">@q.HelpText</p> }
                     @if (q.AnswerType == "number") { <input type="number" name="answers[@q.Id]" @(q.IsRequired ? "required" : null)> }
                     else { <textarea name="answers[@q.Id]" rows="3" placeholder="پاسخ خود را بنویسید..." @(q.IsRequired ? "required" : null)></textarea> }
                 </fieldset>

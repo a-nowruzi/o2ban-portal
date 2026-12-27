@@ -1,28 +1,31 @@
-using Dapper;
+using MarketResearchPortal.Web.Data;
+using MarketResearchPortal.Web.Models;
 using Microsoft.AspNetCore.Mvc;
-using MySqlConnector;
+using Microsoft.EntityFrameworkCore;
 
-public class ResearchController(Func<MySqlConnection> factory, ILogger<ResearchController> logger) : Controller
+namespace MarketResearchPortal.Web.Controllers;
+
+public sealed class ResearchController(ResearchDbContext db, ILogger<ResearchController> logger) : Controller
 {
     [HttpGet]
     public async Task<IActionResult> Start()
     {
         try
         {
-            await using var db = factory();
-            await db.OpenAsync();
-            var roles = (await db.QueryAsync<JobRoleOption>(
-                "SELECT Code, Title FROM JobRoles WHERE IsActive = 1 ORDER BY SortOrder, Title")).ToList();
+            var roles = await db.JobRoles.AsNoTracking()
+                .Where(x => x.IsActive)
+                .OrderBy(x => x.SortOrder).ThenBy(x => x.Title)
+                .Select(x => new JobRoleOption { Code = x.Code, Title = x.Title })
+                .ToListAsync();
+
             if (roles.Count == 0)
-            {
-                logger.LogWarning("No active job roles were found. Check whether database/seed.sql was executed.");
-                ViewBag.PageError = "نقش شغلی فعالی در سامانه ثبت نشده است. ابتدا فایل seed.sql را روی دیتابیس اجرا کنید.";
-            }
+                ViewBag.PageError = "نقش شغلی فعالی ثبت نشده است. پیکربندی اولیه پایگاه داده را بررسی کنید.";
+
             return View(roles);
         }
         catch (Exception ex)
         {
-            logger.LogError(ex, "Could not load the research start page or JobRoles table.");
+            logger.LogError(ex, "Unable to load research start page.");
             Response.StatusCode = StatusCodes.Status503ServiceUnavailable;
             return View("DatabaseError");
         }
@@ -32,8 +35,13 @@ public class ResearchController(Func<MySqlConnection> factory, ILogger<ResearchC
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Start(ParticipantForm form)
     {
-        if (string.IsNullOrWhiteSpace(form.FullName) || form.FullName.Trim().Length > 120 ||
-            string.IsNullOrWhiteSpace(form.Role) || string.IsNullOrWhiteSpace(form.Seniority) || !form.Consent)
+        form.FullName = form.FullName?.Trim() ?? "";
+        form.Organization = form.Organization?.Trim();
+        form.Industry = form.Industry?.Trim();
+
+        if (string.IsNullOrWhiteSpace(form.FullName) || form.FullName.Length > 120 ||
+            string.IsNullOrWhiteSpace(form.Role) || form.Role.Length > 60 ||
+            string.IsNullOrWhiteSpace(form.Seniority) || form.Seniority.Length > 40 || !form.Consent)
         {
             ModelState.AddModelError(string.Empty, "نام، سمت، سطح سازمانی و تأیید رضایت الزامی است.");
             return await ReturnStartWithErrors();
@@ -41,52 +49,44 @@ public class ResearchController(Func<MySqlConnection> factory, ILogger<ResearchC
 
         try
         {
-            await using var db = factory();
-            await db.OpenAsync();
-
-            var validRole = await db.ExecuteScalarAsync<int>(
-                "SELECT COUNT(*) FROM JobRoles WHERE Code = @Role AND IsActive = 1", new { form.Role });
-            var validSeniority = await db.ExecuteScalarAsync<int>(
-                "SELECT COUNT(*) FROM SeniorityLevels WHERE Code = @Seniority AND IsActive = 1", new { form.Seniority });
-            if (validRole == 0 || validSeniority == 0)
+            var roleExists = await db.JobRoles.AnyAsync(x => x.Code == form.Role && x.IsActive);
+            var seniorityExists = await db.SeniorityLevels.AnyAsync(x => x.Code == form.Seniority && x.IsActive);
+            if (!roleExists || !seniorityExists)
             {
                 ModelState.AddModelError(string.Empty, "سمت یا سطح سازمانی انتخاب‌شده معتبر نیست.");
                 return await ReturnStartWithErrors();
             }
 
             var token = Guid.NewGuid().ToString("N");
-            await db.ExecuteAsync("""
-                INSERT INTO Participants
-                    (FullName, OrganizationName, JobRoleCode, SeniorityCode, Industry, ConsentAtUtc, PublicToken)
-                VALUES
-                    (@FullName, @Organization, @Role, @Seniority, @Industry, UTC_TIMESTAMP(), @Token)
-                """, new
+            var participant = new Participant
             {
-                FullName = form.FullName.Trim(),
-                Organization = string.IsNullOrWhiteSpace(form.Organization) ? null : form.Organization.Trim(),
-                form.Role,
-                form.Seniority,
-                Industry = string.IsNullOrWhiteSpace(form.Industry) ? null : form.Industry.Trim(),
-                Token = token
-            });
+                FullName = form.FullName,
+                OrganizationName = string.IsNullOrWhiteSpace(form.Organization) ? null : form.Organization,
+                JobRoleCode = form.Role,
+                SeniorityCode = form.Seniority,
+                Industry = string.IsNullOrWhiteSpace(form.Industry) ? null : form.Industry,
+                ConsentAtUtc = DateTime.UtcNow,
+                CreatedAtUtc = DateTime.UtcNow,
+                PublicToken = token
+            };
 
-            var questionnaires = (await db.QueryAsync<QuestionnaireSummary>("""
-                SELECT DISTINCT q.Id, q.Title, q.Description
-                FROM Questionnaires q
-                INNER JOIN QuestionnaireRoleTargets t ON t.QuestionnaireId = q.Id
-                WHERE t.JobRoleCode = @Role
-                  AND (t.SeniorityCode IS NULL OR t.SeniorityCode = @Seniority)
-                  AND q.Status = 'Published'
-                ORDER BY q.SortOrder, q.Id
-                """, new { form.Role, form.Seniority })).ToList();
+            db.Participants.Add(participant);
+            await db.SaveChangesAsync();
+
+            var questionnaires = await db.Questionnaires.AsNoTracking()
+                .Where(q => q.Status == QuestionnaireStatus.Published &&
+                    q.RoleTargets.Any(t => t.JobRoleCode == form.Role &&
+                        (t.SeniorityCode == null || t.SeniorityCode == form.Seniority)))
+                .OrderBy(q => q.SortOrder).ThenBy(q => q.Id)
+                .Select(q => new QuestionnaireSummary { Id = q.Id, Title = q.Title, Description = q.Description })
+                .ToListAsync();
 
             ViewBag.Token = token;
-            ViewBag.NoQuestionnaires = questionnaires.Count == 0;
             return View("SelectQuestionnaire", questionnaires);
         }
         catch (Exception ex)
         {
-            logger.LogError(ex, "Could not create participant or load matched questionnaires.");
+            logger.LogError(ex, "Unable to create participant or load matched questionnaires.");
             Response.StatusCode = StatusCodes.Status503ServiceUnavailable;
             return View("DatabaseError");
         }
@@ -96,14 +96,14 @@ public class ResearchController(Func<MySqlConnection> factory, ILogger<ResearchC
     {
         try
         {
-            await using var db = factory();
-            await db.OpenAsync();
-            return View("Start", (await db.QueryAsync<JobRoleOption>(
-                "SELECT Code, Title FROM JobRoles WHERE IsActive = 1 ORDER BY SortOrder, Title")).ToList());
+            var roles = await db.JobRoles.AsNoTracking().Where(x => x.IsActive)
+                .OrderBy(x => x.SortOrder).ThenBy(x => x.Title)
+                .Select(x => new JobRoleOption { Code = x.Code, Title = x.Title }).ToListAsync();
+            return View("Start", roles);
         }
         catch (Exception ex)
         {
-            logger.LogError(ex, "Could not reload roles after form validation failed.");
+            logger.LogError(ex, "Unable to reload job roles after validation failure.");
             Response.StatusCode = StatusCodes.Status503ServiceUnavailable;
             return View("DatabaseError");
         }
@@ -115,30 +115,32 @@ public class ResearchController(Func<MySqlConnection> factory, ILogger<ResearchC
         if (id <= 0 || string.IsNullOrWhiteSpace(token)) return BadRequest("پیوند پرسشنامه معتبر نیست.");
         try
         {
-            await using var db = factory();
-            await db.OpenAsync();
-            var participantExists = await db.ExecuteScalarAsync<int>(
-                "SELECT COUNT(*) FROM Participants WHERE PublicToken = @token", new { token });
-            if (participantExists == 0) return NotFound("نشانی شرکت‌کننده معتبر نیست.");
+            var participantExists = await db.Participants.AsNoTracking().AnyAsync(x => x.PublicToken == token);
+            if (!participantExists) return NotFound("نشانی شرکت‌کننده معتبر نیست.");
 
-            var questionnaire = await db.QuerySingleOrDefaultAsync<QuestionnaireSummary>(
-                "SELECT Id, Title, Description FROM Questionnaires WHERE Id = @id AND Status = 'Published'", new { id });
+            var questionnaire = await db.Questionnaires.AsNoTracking()
+                .Where(x => x.Id == id && x.Status == QuestionnaireStatus.Published)
+                .Select(x => new QuestionnaireSummary { Id=x.Id, Title=x.Title, Description=x.Description })
+                .SingleOrDefaultAsync();
             if (questionnaire is null) return NotFound();
 
-            var questions = (await db.QueryAsync<QuestionItem>("""
-                SELECT x.Id, x.QuestionText, x.AnswerType, x.IsRequired
-                FROM Questions x
-                INNER JOIN QuestionnaireQuestions l ON l.QuestionId = x.Id
-                WHERE l.QuestionnaireId = @id AND x.Status = 'Active'
-                ORDER BY l.SortOrder, l.Id
-                """, new { id })).ToList();
+            var questions = await db.QuestionnaireQuestions.AsNoTracking()
+                .Where(x => x.QuestionnaireId == id && x.Question.Status == QuestionStatus.Active)
+                .OrderBy(x => x.SortOrder).ThenBy(x => x.Id)
+                .Select(x => new QuestionItem
+                {
+                    Id=x.Question.Id, QuestionText=x.Question.QuestionText,
+                    AnswerType=x.Question.AnswerType.ToString(), IsRequired=x.Question.IsRequired,
+                    HelpText=x.Question.HelpText
+                }).ToListAsync();
+
             ViewBag.Items = questions;
             ViewBag.Token = token;
             return View(questionnaire);
         }
         catch (Exception ex)
         {
-            logger.LogError(ex, "Could not load questionnaire {QuestionnaireId}.", id);
+            logger.LogError(ex, "Unable to load questionnaire {QuestionnaireId}.", id);
             Response.StatusCode = StatusCodes.Status503ServiceUnavailable;
             return View("DatabaseError");
         }
@@ -148,56 +150,61 @@ public class ResearchController(Func<MySqlConnection> factory, ILogger<ResearchC
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Submit(int questionnaireId, string token, Dictionary<int, string?>? answers)
     {
-        if (questionnaireId <= 0 || string.IsNullOrWhiteSpace(token)) return BadRequest("اطلاعات ارسال‌شده معتبر نیست.");
+        if (questionnaireId <= 0 || string.IsNullOrWhiteSpace(token))
+            return BadRequest("اطلاعات ارسال‌شده معتبر نیست.");
+
+        await using var transaction = await db.Database.BeginTransactionAsync();
         try
         {
-            await using var db = factory();
-            await db.OpenAsync();
-            await using var tx = await db.BeginTransactionAsync();
+            var participant = await db.Participants.SingleOrDefaultAsync(x => x.PublicToken == token);
+            if (participant is null) return NotFound("شرکت‌کننده پیدا نشد.");
 
-            var participantId = await db.QuerySingleOrDefaultAsync<long?>(
-                "SELECT Id FROM Participants WHERE PublicToken = @token", new { token }, tx);
-            if (participantId is null) return NotFound("شرکت‌کننده پیدا نشد.");
+            var questionnaire = await db.Questionnaires
+                .SingleOrDefaultAsync(x => x.Id == questionnaireId && x.Status == QuestionnaireStatus.Published);
+            if (questionnaire is null) return NotFound("پرسشنامه منتشرشده پیدا نشد.");
 
-            var published = await db.ExecuteScalarAsync<int>(
-                "SELECT COUNT(*) FROM Questionnaires WHERE Id = @questionnaireId AND Status = 'Published'",
-                new { questionnaireId }, tx);
-            if (published == 0) return NotFound("پرسشنامه منتشرشده پیدا نشد.");
-
-            var questions = (await db.QueryAsync<QuestionItem>("""
-                SELECT x.Id, x.QuestionText, x.AnswerType, x.IsRequired
-                FROM Questions x
-                INNER JOIN QuestionnaireQuestions l ON l.QuestionId = x.Id
-                WHERE l.QuestionnaireId = @questionnaireId AND x.Status = 'Active'
-                """, new { questionnaireId }, tx)).ToList();
+            var questions = await db.QuestionnaireQuestions
+                .Where(x => x.QuestionnaireId == questionnaireId && x.Question.Status == QuestionStatus.Active)
+                .Select(x => x.Question).ToListAsync();
             if (questions.Count == 0) return BadRequest("این پرسشنامه هنوز سؤالی ندارد.");
 
             answers ??= new Dictionary<int, string?>();
-            var allowedIds = questions.Select(q => q.Id).ToHashSet();
-            if (answers.Keys.Any(id => !allowedIds.Contains(id))) return BadRequest("شناسه یکی از پاسخ‌ها معتبر نیست.");
-            if (questions.Any(q => q.IsRequired && (!answers.TryGetValue(q.Id, out var value) || string.IsNullOrWhiteSpace(value))))
+            var allowedIds = questions.Select(x => x.Id).ToHashSet();
+            if (answers.Keys.Any(id => !allowedIds.Contains(id)))
+                return BadRequest("شناسه یکی از پاسخ‌ها معتبر نیست.");
+            if (questions.Any(q => q.IsRequired &&
+                (!answers.TryGetValue(q.Id, out var value) || string.IsNullOrWhiteSpace(value))))
                 return BadRequest("لطفاً به تمام پرسش‌های الزامی پاسخ دهید.");
 
-            await db.ExecuteAsync("""
-                INSERT INTO Responses (ParticipantId, QuestionnaireId, Status, StartedAtUtc, SubmittedAtUtc)
-                VALUES (@participantId, @questionnaireId, 'Submitted', UTC_TIMESTAMP(), UTC_TIMESTAMP())
-                """, new { participantId, questionnaireId }, tx);
-            var responseId = await db.ExecuteScalarAsync<long>("SELECT LAST_INSERT_ID()", transaction: tx);
-
+            var response = new Response
+            {
+                ParticipantId = participant.Id,
+                QuestionnaireId = questionnaire.Id,
+                Status = ResponseStatus.Submitted,
+                StartedAtUtc = DateTime.UtcNow,
+                SubmittedAtUtc = DateTime.UtcNow
+            };
             foreach (var question in questions)
             {
-                if (!answers.TryGetValue(question.Id, out var answer) || string.IsNullOrWhiteSpace(answer)) continue;
-                await db.ExecuteAsync(
-                    "INSERT INTO Answers (ResponseId, QuestionId, AnswerText) VALUES (@responseId, @questionId, @answer)",
-                    new { responseId, questionId = question.Id, answer = answer.Trim() }, tx);
+                if (!answers.TryGetValue(question.Id, out var value) || string.IsNullOrWhiteSpace(value))
+                    continue;
+                response.Answers.Add(new Answer
+                {
+                    QuestionId = question.Id,
+                    AnswerText = value.Trim(),
+                    CreatedAtUtc = DateTime.UtcNow
+                });
             }
 
-            await tx.CommitAsync();
+            db.Responses.Add(response);
+            await db.SaveChangesAsync();
+            await transaction.CommitAsync();
             return View("ThankYou");
         }
         catch (Exception ex)
         {
-            logger.LogError(ex, "Could not submit answers for questionnaire {QuestionnaireId}.", questionnaireId);
+            await transaction.RollbackAsync();
+            logger.LogError(ex, "Unable to submit answers for questionnaire {QuestionnaireId}.", questionnaireId);
             Response.StatusCode = StatusCodes.Status503ServiceUnavailable;
             return View("DatabaseError");
         }

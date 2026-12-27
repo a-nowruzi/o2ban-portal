@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MarketResearchPortal.Web")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+316aee87bb97f4f3efb0fd9ae22e6d0bb840d823")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+332693558d50a91211e160e33bc58d0600e299af")]
 [assembly: System.Reflection.AssemblyProductAttribute("MarketResearchPortal.Web")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MarketResearchPortal.Web")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
