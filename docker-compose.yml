@@ -5,24 +5,30 @@ services:
     environment:
       MARIADB_DATABASE: o2ban_survey
       MARIADB_USER: o2ban
-      MARIADB_PASSWORD: ${DB_PASSWORD}
-      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
-    volumes: [mariadb_data:/var/lib/mysql]
+      MARIADB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Set DB_ROOT_PASSWORD in .env}
+    volumes:
+      - mariadb_data:/var/lib/mysql
     healthcheck:
       test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
       interval: 10s
       timeout: 5s
-      retries: 10
+      retries: 15
+      start_period: 20s
   web:
     build: .
     restart: unless-stopped
     depends_on:
-      db: { condition: service_healthy }
+      db:
+        condition: service_healthy
     environment:
       ASPNETCORE_ENVIRONMENT: Production
-      ConnectionStrings__Default: "Server=db;Port=3306;Database=o2ban_survey;User=o2ban;Password=${DB_PASSWORD};CharSet=utf8mb4;"
-      Admin__Username: ${ADMIN_USERNAME}
-      Admin__PasswordHash: ${ADMIN_PASSWORD_HASH}
-    ports: ["8086:8086"]
+      ConnectionStrings__Default: "Server=db;Port=3306;Database=o2ban_survey;User=o2ban;Password=${DB_PASSWORD};CharSet=utf8mb4;Connection Timeout=15;Default Command Timeout=30;"
+      Admin__Username: ${ADMIN_USERNAME:?Set ADMIN_USERNAME in .env}
+      Admin__PasswordHash: ${ADMIN_PASSWORD_HASH:?Set ADMIN_PASSWORD_HASH in .env}
+    ports:
+      - "8086:8086"
+    expose:
+      - "8086"
 volumes:
   mariadb_data:

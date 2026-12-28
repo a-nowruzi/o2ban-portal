@@ -1,0 +1,543 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>O2BAN | پرسش‌نامه زنجیره تأمین</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#182230;font:15px/1.9 Tahoma,Arial}main{max-width:900px;margin:24px auto;padding:0 14px 50px}header{background:#17384f;color:white;padding:25px;border-radius:16px}header small{color:#e8c66d;font-weight:bold}h1{font-size:23px;margin:6px 0}header p{color:#e5edf2;margin:0}.intro,section,.progress,.actions,.done{background:white;border:1px solid #e3e7eb;border-radius:13px;padding:18px;margin:14px 0}h2{font-size:18px;color:#17384f;border-bottom:1px solid #e6eaee;padding-bottom:8px;margin:0 0 12px}fieldset{border:0;border-bottom:1px solid #edf0f2;padding:13px 0;margin:0}legend{font-weight:bold;font-size:14px}legend b{color:#a17a28;font-size:12px}small{display:block;color:#667085;margin:4px 0}select,textarea{width:100%;padding:10px;border:1px solid #cfd6dd;border-radius:8px;font:inherit;margin-top:8px;background:white}.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-top:9px}.choices label{border:1px solid #e6e9ed;border-radius:8px;padding:7px 9px;font-size:13px}input{accent-color:#17384f}button{padding:11px 17px;border:0;border-radius:8px;font:inherit;font-weight:bold;cursor:pointer}.primary{background:#17384f;color:white}.secondary{background:#edf1f4;color:#182230}.bar{height:7px;background:#edf0f2;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#c69b3c}.progressline{display:flex;justify-content:space-between;color:#667085;font-size:12px}.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.done{display:none;background:#f0faf3;border-color:#a9d8b8}[hidden]{display:none!important}@media(max-width:600px){.choices{grid-template-columns:1fr}h1{font-size:20px}}
+</style></head><body><main>
+<header><small>O2BAN | INTELLIGENT BUSINESS ECOSYSTEM</small><h1>پرسش‌نامه تخصصی شناسایی مشکلات زنجیره تأمین</h1><p>تحقیق بازار، کشف مسئله و اولویت‌بندی فرصت‌های بهبود فرایند تأمین | نسخه ۲.۰</p></header>
+<div class="intro"><b>راهنما</b><div>لطفاً بر اساس تجربه واقعی سه تا شش ماه اخیر پاسخ دهید. سؤال‌های چندانتخابی امکان انتخاب چند گزینه دارند. پرسش‌های شرطی در صورت مرتبط بودن نمایش داده می‌شوند. فرم به هیچ سروری متصل نیست؛ پاسخ‌ها در مرورگر شما پردازش و به‌صورت CSV سازگار با Excel دانلود می‌شوند.</div></div>
+<div class="progress"><div class="progressline"><span>پیشرفت تکمیل سؤالات اجباری</span><span id="pct">۰٪</span></div><div class="bar"><i id="bar"></i></div></div>
+<form id="f" novalidate><section><h2>مشخصات سازمان</h2>
+<fieldset id="wrap-Q01"><legend><b>Q01</b> ـ زمینه فعالیت سازمان چیست؟</legend>
+<select id="Q01" name="Q01" required><option value="">انتخاب کنید</option>
+<option>تولیدی و صنعتی</option>
+<option>بازرگانی و توزیع</option>
+<option>پیمانکاری و پروژه‌ای</option>
+<option>خدماتی</option>
+<option>فناوری اطلاعات</option>
+<option>ساختمانی و عمرانی</option>
+<option>کشاورزی و غذایی</option>
+<option>حمل‌ونقل و لجستیک</option>
+<option>سایر</option>
+</select>
+</fieldset>
+<fieldset id="wrap-Q02"><legend><b>Q02</b> ـ تعداد کارکنان سازمان چقدر است؟</legend>
+<select id="Q02" name="Q02" required><option value="">انتخاب کنید</option>
+<option>کمتر از ۱۰</option>
+<option>۱۰ تا ۵۰</option>
+<option>۵۱ تا ۲۰۰</option>
+<option>۲۰۱ تا ۵۰۰</option>
+<option>۵۰۱ تا ۱۰۰۰</option>
+<option>بیش از ۱۰۰۰</option>
+</select>
+</fieldset>
+<fieldset id="wrap-Q03"><legend><b>Q03</b> ـ نقش شما در سازمان چیست؟</legend>
+<select id="Q03" name="Q03" required><option value="">انتخاب کنید</option>
+<option>مدیرعامل/مالک</option>
+<option>مدیر خرید و تدارکات</option>
+<option>مدیر بازرگانی</option>
+<option>مدیر زنجیره تأمین</option>
+<option>کارشناس خرید</option>
+<option>مدیر تولید/عملیات</option>
+<option>مدیر انبار/لجستیک</option>
+<option>مدیر مالی</option>
+<option>مدیر فناوری اطلاعات</option>
+<option>سایر</option>
+</select>
+</fieldset>
+<fieldset id="wrap-Q04"><legend><b>Q04</b> ـ میزان ارتباط مستقیم شما با تصمیمات خرید و تأمین چقدر است؟</legend>
+<select id="Q04" name="Q04" required><option value="">انتخاب کنید</option>
+<option>تصمیم‌گیرنده مستقیم</option>
+<option>نقش مستقیم در ارزیابی پیشنهادها</option>
+<option>مسئول ثبت و پیگیری سفارش</option>
+<option>ناظر مدیریتی</option>
+<option>اطلاعات محدود</option>
+</select>
+</fieldset>
+<fieldset id="wrap-Q05"><legend><b>Q05</b> ـ تعداد درخواست خرید ماهانه سازمان چقدر است؟</legend>
+<select id="Q05" name="Q05" required><option value="">انتخاب کنید</option>
+<option>کمتر از ۱۰</option>
+<option>۱۰ تا ۳۰</option>
+<option>۳۱ تا ۱۰۰</option>
+<option>۱۰۱ تا ۳۰۰</option>
+<option>بیش از ۳۰۰</option>
+<option>نامشخص</option>
+</select>
+</fieldset>
+<fieldset id="wrap-Q06"><legend><b>Q06</b> ـ تعداد تأمین‌کنندگان فعال سازمان چقدر است؟</legend>
+<select id="Q06" name="Q06" required><option value="">انتخاب کنید</option>
+<option>کمتر از ۱۰</option>
+<option>۱۰ تا ۳۰</option>
+<option>۳۱ تا ۱۰۰</option>
+<option>۱۰۱ تا ۳۰۰</option>
+<option>بیش از ۳۰۰</option>
+<option>نامشخص</option>
+</select>
+</fieldset>
+</section>
+<section><h2>نقشه فرایند</h2>
+<fieldset id="wrap-Q07"><legend><b>Q07</b> ـ در کدام مراحل تأمین مشکل دارید؟</legend>
+<div class="choices">
+<label><input type="checkbox" name="Q07" value="برنامه‌ریزی نیاز"> برنامه‌ریزی نیاز</label>
+<label><input type="checkbox" name="Q07" value="ثبت و تأیید درخواست"> ثبت و تأیید درخواست</label>
+<label><input type="checkbox" name="Q07" value="شناسایی تأمین‌کننده"> شناسایی تأمین‌کننده</label>
+<label><input type="checkbox" name="Q07" value="ارزیابی صلاحیت"> ارزیابی صلاحیت</label>
+<label><input type="checkbox" name="Q07" value="استعلام قیمت"> استعلام قیمت</label>
+<label><input type="checkbox" name="Q07" value="مقایسه پیشنهادها"> مقایسه پیشنهادها</label>
+<label><input type="checkbox" name="Q07" value="مذاکره و انتخاب"> مذاکره و انتخاب</label>
+<label><input type="checkbox" name="Q07" value="ثبت سفارش و قرارداد"> ثبت سفارش و قرارداد</label>
+<label><input type="checkbox" name="Q07" value="پیگیری سفارش"> پیگیری سفارش</label>
+<label><input type="checkbox" name="Q07" value="تحویل و کنترل کیفیت"> تحویل و کنترل کیفیت</label>
+<label><input type="checkbox" name="Q07" value="پرداخت و تسویه"> پرداخت و تسویه</label>
+<label><input type="checkbox" name="Q07" value="ارزیابی عملکرد"> ارزیابی عملکرد</label>
+<label><input type="checkbox" name="Q07" value="مدیریت ریسک و جایگزین"> مدیریت ریسک و جایگزین</label>
+<label><input type="checkbox" name="Q07" value="مشکل جدی نداریم"> مشکل جدی نداریم</label>
+</div>
+</fieldset>
+<fieldset id="wrap-Q08"><legend><b>Q08</b> ـ سه مشکل مهم سازمان در تأمین کدام‌اند؟</legend>
+<small>حداکثر ۳ گزینه</small>
+<div class="choices">
+<label><input type="checkbox" name="Q08" value="یافتن تأمین‌کننده مناسب"> یافتن تأمین‌کننده مناسب</label>
+<label><input type="checkbox" name="Q08" value="نبود اطلاعات معتبر تأمین‌کننده"> نبود اطلاعات معتبر تأمین‌کننده</label>
+<label><input type="checkbox" name="Q08" value="وابستگی به تأمین‌کنندگان محدود"> وابستگی به تأمین‌کنندگان محدود</label>
+<label><input type="checkbox" name="Q08" value="قیمت بالای خرید"> قیمت بالای خرید</label>
+<label><input type="checkbox" name="Q08" value="دشواری دریافت چند استعلام"> دشواری دریافت چند استعلام</label>
+<label><input type="checkbox" name="Q08" value="طولانی بودن زمان خرید"> طولانی بودن زمان خرید</label>
+<label><input type="checkbox" name="Q08" value="دشواری مقایسه پیشنهادها"> دشواری مقایسه پیشنهادها</label>
+<label><input type="checkbox" name="Q08" value="نوسان قیمت"> نوسان قیمت</label>
+<label><input type="checkbox" name="Q08" value="تأخیر تحویل"> تأخیر تحویل</label>
+<label><input type="checkbox" name="Q08" value="کیفیت نامناسب/مغایرت"> کیفیت نامناسب/مغایرت</label>
+<label><input type="checkbox" name="Q08" value="نبود اطلاعات موجودی/ظرفیت"> نبود اطلاعات موجودی/ظرفیت</label>
+<label><input type="checkbox" name="Q08" value="نبود سوابق عملکرد"> نبود سوابق عملکرد</label>
+<label><input type="checkbox" name="Q08" value="مشکلات مالی/پرداخت"> مشکلات مالی/پرداخت</label>
+<label><input type="checkbox" name="Q08" value="ضعف برنامه‌ریزی خرید"> ضعف برنامه‌ریزی خرید</label>
+<label><input type="checkbox" name="Q08" value="سایر"> سایر</label>
+</div>
+</fieldset>
+<fieldset id="wrap-Q09"><legend><b>Q09</b> ـ مشکلات اصلی با چه فراوانی رخ می‌دهند؟</legend>
+<select id="Q09" name="Q09" required><option value="">انتخاب کنید</option>
+<option>تقریباً در همه موارد</option>
+<option>در اکثر موارد</option>
+<option>حدود نیمی از موارد</option>
+<option>به‌ندرت</option>
+<option>فقط در شرایط خاص</option>
+<option>قابل ارزیابی نیست</option>
+</select>
+</fieldset>
+<fieldset id="wrap-Q10"><legend><b>Q10</b> ـ شدت اختلال ناشی از مشکلات تأمین چقدر است؟</legend>
+<select id="Q10" name="Q10" required><option value="">انتخاب کنید</option>
+<option>بسیار شدید؛ توقف عملیات</option>
+<option>شدید؛ تأخیر جدی</option>
+<option>متوسط؛ هزینه/دوباره‌کاری</option>
+<option>محدود؛ اتلاف زمان</option>
+<option>ناچیز</option>
+</select>
+</fieldset>
+<fieldset id="wrap-Q11"><legend><b>Q11</b> ـ در سه ماه گذشته چند بار مشکل جدی تأمین داشته‌اید؟</legend>
+<select id="Q11" name="Q11" required><option value="">انتخاب کنید</option>
+<option>هیچ‌بار</option>
+<option>۱ تا ۲ بار</option>
+<option>۳ تا ۵ بار</option>
+<option>۶ تا ۱۰ بار</option>
+<option>بیش از ۱۰ بار</option>
+<option>نامشخص</option>
+</select>
+</fieldset>
+</section>
+<section><h2>تأمین‌کنندگان</h2>
+<fieldset id="wrap-Q12"><legend><b>Q12</b> ـ در یافتن و انتخاب تأمین‌کننده جدید چه مشکلاتی دارید؟</legend>
+<div class="choices">
+<label><input type="checkbox" name="Q12" value="یافتن گزینه مناسب زمان‌بر است"> یافتن گزینه مناسب زمان‌بر است</label>
+<label><input type="checkbox" name="Q12" value="اطلاعات پراکنده است"> اطلاعات پراکنده است</label>
+<label><input type="checkbox" name="Q12" value="دسترسی به خارج از شبکه دشوار است"> دسترسی به خارج از شبکه دشوار است</label>
+<label><input type="checkbox" name="Q12" value="توان واقعی تأمین‌کننده مشخص نیست"> توان واقعی تأمین‌کننده مشخص نیست</label>
+<label><input type="checkbox" name="Q12" value="ظرفیت/موجودی واقعی مشخص نیست"> ظرفیت/موجودی واقعی مشخص نیست</label>
+<label><input type="checkbox" name="Q12" value="سوابق عملکرد در دسترس نیست"> سوابق عملکرد در دسترس نیست</label>
+<label><input type="checkbox" name="Q12" value="اعتبار ادعاها قابل بررسی نیست"> اعتبار ادعاها قابل بررسی نیست</label>
+<label><input type="checkbox" name="Q12" value="ارزیابی فنی/تجاری دشوار است"> ارزیابی فنی/تجاری دشوار است</label>
+<label><input type="checkbox" name="Q12" value="یافتن جایگزین دشوار است"> یافتن جایگزین دشوار است</label>
+<label><input type="checkbox" name="Q12" value="مشکل خاصی نداریم"> مشکل خاصی نداریم</label>
+<label><input type="checkbox" name="Q12" value="سایر"> سایر</label>
+</div>
+</fieldset>
+<fieldset id="wrap-Q13"><legend><b>Q13</b> ـ چه اطلاعاتی درباره تأمین‌کننده به‌سختی به دست می‌آید؟</legend>
+<small>حداکثر ۴ گزینه</small>
+<div class="choices">
+<label><input type="checkbox" name="Q13" value="سوابق مشتریان"> سوابق مشتریان</label>
+<label><input type="checkbox" name="Q13" value="ظرفیت واقعی"> ظرفیت واقعی</label>
+<label><input type="checkbox" name="Q13" value="موجودی قابل عرضه"> موجودی قابل عرضه</label>
+<label><input type="checkbox" name="Q13" value="کیفیت"> کیفیت</label>
+<label><input type="checkbox" name="Q13" value="تحویل به‌موقع"> تحویل به‌موقع</label>
+<label><input type="checkbox" name="Q13" value="تعهدات انجام‌نشده"> تعهدات انجام‌نشده</label>
+<label><input type="checkbox" name="Q13" value="مجوزها و مدارک"> مجوزها و مدارک</label>
+<label><input type="checkbox" name="Q13" value="توان مالی/اعتباری"> توان مالی/اعتباری</label>
+<label><input type="checkbox" name="Q13" value="قیمت و شرایط فروش"> قیمت و شرایط فروش</label>
+<label><input type="checkbox" name="Q13" value="موقعیت و حمل"> موقعیت و حمل</label>
+<label><input type="checkbox" name="Q13" value="اطلاعات کافی داریم"> اطلاعات کافی داریم</label>
+<label><input type="checkbox" name="Q13" value="سایر"> سایر</label>
+</div>
+</fieldset>
+<fieldset id="wrap-Q14"><legend><b>Q14</b> ـ وابستگی سازمان به تأمین‌کنندگان محدود چقدر است؟</legend>
+<select id="Q14" name="Q14" required><option value="">انتخاب کنید</option>
+<option>بسیار زیاد؛ تک‌منبعی برای اقلام مهم</option>
+<option>زیاد؛ عمدتاً دو منبع</option>
+<option>متوسط؛ چند منبع</option>
+<option>کم؛ جایگزین‌های متعدد</option>
+<option>اندازه‌گیری نمی‌شود</option>
+</select>
+</fieldset>
+<fieldset id="wrap-Q15"><legend><b>Q15</b> ـ اگر تأمین‌کننده اصلی نتواند تأمین کند چه می‌شود؟</legend>
+<select id="Q15" name="Q15" required><option value="">انتخاب کنید</option>
+<option>جایگزین آماده داریم</option>
+<option>جایگزین هست اما فعال‌سازی زمان‌بر است</option>
+<option>باید از ابتدا جست‌وجو کنیم</option>
+<option>احتمال اختلال جدی/توقف</option>
+<option>تجربه نکرده‌ایم</option>
+<option>نامشخص</option>
+</select>
+</fieldset>
+<fieldset id="wrap-Q16"><legend><b>Q16</b> ـ عملکرد تأمین‌کنندگان را چگونه ارزیابی می‌کنید؟</legend>
+<select id="Q16" name="Q16" required><option value="">انتخاب کنید</option>
+<option>سیستم رسمی و شاخص مشخص</option>
+<option>Excel و فرم</option>
+<option>سوابق پراکنده</option>
+<option>تجربه افراد</option>
+<option>ارزیابی منظم نداریم</option>
+</select>
+</fieldset>
+</section>
+<section><h2>استعلام و انتخاب</h2>
+<fieldset id="wrap-Q17"><legend><b>Q17</b> ـ برای هر درخواست معمولاً از چند تأمین‌کننده استعلام می‌گیرید؟</legend>
+<select id="Q17" name="Q17" required><option value="">انتخاب کنید</option>
+<option>یک</option>
+<option>دو</option>
+<option>۳ تا ۵</option>
+<option>۶ تا ۱۰</option>
+<option>بیش از ۱۰</option>
+<option>بسته به خرید</option>
+</select>
+</fieldset>
+<fieldset id="wrap-Q18"><legend><b>Q18</b> ـ در دریافت و مقایسه پیشنهادها چه مشکلاتی دارید؟</legend>
+<div class="choices">
+<label><input type="checkbox" name="Q18" value="عدم پاسخ‌گویی"> عدم پاسخ‌گویی</label>
+<label><input type="checkbox" name="Q18" value="دیر رسیدن پاسخ"> دیر رسیدن پاسخ</label>
+<label><input type="checkbox" name="Q18" value="قالب‌های متفاوت"> قالب‌های متفاوت</label>
+<label><input type="checkbox" name="Q18" value="مشخصات فنی غیرقابل‌مقایسه"> مشخصات فنی غیرقابل‌مقایسه</label>
+<label><input type="checkbox" name="Q18" value="قیمت غیرشفاف"> قیمت غیرشفاف</label>
+<label><input type="checkbox" name="Q18" value="هزینه حمل/جانبی نامشخص"> هزینه حمل/جانبی نامشخص</label>
+<label><input type="checkbox" name="Q18" value="شرایط پرداخت متفاوت"> شرایط پرداخت متفاوت</label>
+<label><input type="checkbox" name="Q18" value="زمان تحویل نامطمئن"> زمان تحویل نامطمئن</label>
+<label><input type="checkbox" name="Q18" value="اعتبار پیشنهاد نامشخص"> اعتبار پیشنهاد نامشخص</label>
+<label><input type="checkbox" name="Q18" value="نبود سوابق قیمت قبلی"> نبود سوابق قیمت قبلی</label>
+<label><input type="checkbox" name="Q18" value="مقایسه دستی"> مقایسه دستی</label>
+<label><input type="checkbox" name="Q18" value="مشکل خاصی نداریم"> مشکل خاصی نداریم</label>
+<label><input type="checkbox" name="Q18" value="سایر"> سایر</label>
+</div>
+</fieldset>
+<fieldset id="wrap-Q19"><legend><b>Q19</b> ـ پیشنهادها را از چه کانال‌هایی دریافت می‌کنید؟</legend>
+<div class="choices">
+<label><input type="checkbox" name="Q19" value="تلفن"> تلفن</label>
+<label><input type="checkbox" name="Q19" value="پیام‌رسان"> پیام‌رسان</label>
+<label><input type="checkbox" name="Q19" value="ایمیل"> ایمیل</label>
+<label><input type="checkbox" name="Q19" value="Excel"> Excel</label>
+<label><input type="checkbox" name="Q19" value="سامانه داخلی"> سامانه داخلی</label>
+<label><input type="checkbox" name="Q19" value="نرم‌افزار تخصصی خرید"> نرم‌افزار تخصصی خرید</label>
+<label><input type="checkbox" name="Q19" value="ترکیبی"> ترکیبی</label>
+</div>
+</fieldset>
+<fieldset id="wrap-Q20"><legend><b>Q20</b> ـ از ثبت درخواست تا مقایسه پیشنهادها چقدر زمان می‌برد؟</legend>
+<select id="Q20" name="Q20" required><option value="">انتخاب کنید</option>
+<option>کمتر از یک روز</option>
+<option>۱ تا ۳ روز</option>
+<option>۴ تا ۷ روز</option>
+<option>۸ تا ۱۴ روز</option>
+<option>بیش از ۱۴ روز</option>
+<option>متفاوت است</option>
+<option>اندازه‌گیری نمی‌شود</option>
+</select>
+</fieldset>
+<fieldset id="wrap-Q21"><legend><b>Q21</b> ـ مهم‌ترین معیارهای انتخاب تأمین‌کننده چیست؟</legend>
+<small>حداکثر ۴ گزینه</small>
+<div class="choices">
+<label><input type="checkbox" name="Q21" value="قیمت"> قیمت</label>
+<label><input type="checkbox" name="Q21" value="کیفیت/انطباق فنی"> کیفیت/انطباق فنی</label>
+<label><input type="checkbox" name="Q21" value="زمان تحویل"> زمان تحویل</label>
+<label><input type="checkbox" name="Q21" value="سابقه و اعتبار"> سابقه و اعتبار</label>
+<label><input type="checkbox" name="Q21" value="شرایط پرداخت"> شرایط پرداخت</label>
+<label><input type="checkbox" name="Q21" value="هزینه کل خرید"> هزینه کل خرید</label>
+<label><input type="checkbox" name="Q21" value="ظرفیت تأمین مستمر"> ظرفیت تأمین مستمر</label>
+<label><input type="checkbox" name="Q21" value="خدمات و پشتیبانی"> خدمات و پشتیبانی</label>
+<label><input type="checkbox" name="Q21" value="ریسک انجام تعهد"> ریسک انجام تعهد</label>
+<label><input type="checkbox" name="Q21" value="تصمیم مدیران"> تصمیم مدیران</label>
+<label><input type="checkbox" name="Q21" value="سایر"> سایر</label>
+</div>
+</fieldset>
+</section>
+<section><h2>سفارش و تحویل</h2>
+<fieldset id="wrap-Q22"><legend><b>Q22</b> ـ در سفارش و تحویل با چه مشکلاتی مواجه هستید؟</legend>
+<div class="choices">
+<label><input type="checkbox" name="Q22" value="تأخیر تحویل"> تأخیر تحویل</label>
+<label><input type="checkbox" name="Q22" value="تحویل ناقص"> تحویل ناقص</label>
+<label><input type="checkbox" name="Q22" value="مغایرت مشخصات"> مغایرت مشخصات</label>
+<label><input type="checkbox" name="Q22" value="کیفیت نامناسب"> کیفیت نامناسب</label>
+<label><input type="checkbox" name="Q22" value="تغییر قیمت پس از توافق"> تغییر قیمت پس از توافق</label>
+<label><input type="checkbox" name="Q22" value="عدم پایبندی به تعهد"> عدم پایبندی به تعهد</label>
+<label><input type="checkbox" name="Q22" value="نبود پیگیری وضعیت"> نبود پیگیری وضعیت</label>
+<label><input type="checkbox" name="Q22" value="مغایرت اسناد"> مغایرت اسناد</label>
+<label><input type="checkbox" name="Q22" value="ضعف هماهنگی خرید/انبار/مالی"> ضعف هماهنگی خرید/انبار/مالی</label>
+<label><input type="checkbox" name="Q22" value="دشواری مرجوعی"> دشواری مرجوعی</label>
+<label><input type="checkbox" name="Q22" value="مشکل خاصی نداریم"> مشکل خاصی نداریم</label>
+<label><input type="checkbox" name="Q22" value="سایر"> سایر</label>
+</div>
+</fieldset>
+<fieldset id="wrap-Q23" data-cond="delay" hidden><legend><b>Q23</b> ـ مهم‌ترین علت تأخیر تأمین چیست؟</legend>
+<small>اگر Q22 شامل «تأخیر تحویل» باشد</small>
+<select id="Q23" name="Q23" required><option value="">انتخاب کنید</option>
+<option>کمبود موجودی</option>
+<option>محدودیت ظرفیت تولید</option>
+<option>ضعف برنامه‌ریزی تأمین‌کننده</option>
+<option>تأخیر حمل‌ونقل</option>
+<option>تأخیر تأیید/پرداخت</option>
+<option>نوسان قیمت/بازار</option>
+<option>گمرک/محدودیت قانونی</option>
+<option>نبود اطلاعات زمان تحویل</option>
+<option>نامشخص</option>
+<option>سایر</option>
+</select>
+</fieldset>
+<fieldset id="wrap-Q24"><legend><b>Q24</b> ـ وضعیت پیگیری سفارش‌ها چگونه است؟</legend>
+<select id="Q24" name="Q24" required><option value="">انتخاب کنید</option>
+<option>لحظه‌ای و کامل</option>
+<option>سیستمی اما غیربه‌روز</option>
+<option>تماس و پیام</option>
+<option>فایل‌ها و منابع پراکنده</option>
+<option>سیستم مشخص نداریم</option>
+</select>
+</fieldset>
+</section>
+<section><h2>هزینه و ریشه‌یابی</h2>
+<fieldset id="wrap-Q25"><legend><b>Q25</b> ـ مشکلات تأمین چه هزینه‌هایی ایجاد می‌کنند؟</legend>
+<small>حداکثر ۴ گزینه</small>
+<div class="choices">
+<label><input type="checkbox" name="Q25" value="خرید گران‌تر"> خرید گران‌تر</label>
+<label><input type="checkbox" name="Q25" value="توقف عملیات"> توقف عملیات</label>
+<label><input type="checkbox" name="Q25" value="تأخیر به مشتری"> تأخیر به مشتری</label>
+<label><input type="checkbox" name="Q25" value="خرید اضطراری"> خرید اضطراری</label>
+<label><input type="checkbox" name="Q25" value="حمل اضافی"> حمل اضافی</label>
+<label><input type="checkbox" name="Q25" value="خواب سرمایه/موجودی"> خواب سرمایه/موجودی</label>
+<label><input type="checkbox" name="Q25" value="دوباره‌کاری/ضایعات"> دوباره‌کاری/ضایعات</label>
+<label><input type="checkbox" name="Q25" value="زمان نیروی انسانی"> زمان نیروی انسانی</label>
+<label><input type="checkbox" name="Q25" value="جریمه/خسارت"> جریمه/خسارت</label>
+<label><input type="checkbox" name="Q25" value="از دست دادن مشتری"> از دست دادن مشتری</label>
+<label><input type="checkbox" name="Q25" value="قابل محاسبه نیست"> قابل محاسبه نیست</label>
+<label><input type="checkbox" name="Q25" value="سایر"> سایر</label>
+</div>
+</fieldset>
+<fieldset id="wrap-Q26"><legend><b>Q26</b> ـ هزینه مشکلات تأمین چه سهمی از هزینه خرید/عملیات دارد؟</legend>
+<small>اختیاری</small>
+<select id="Q26" name="Q26" ><option value="">انتخاب کنید</option>
+<option>کمتر از ۱٪</option>
+<option>۱ تا ۳٪</option>
+<option>بیش از ۳ تا ۵٪</option>
+<option>بیش از ۵ تا ۱۰٪</option>
+<option>بیش از ۱۰٪</option>
+<option>قابل برآورد نیست</option>
+<option>تمایلی به ارائه ندارم</option>
+</select>
+</fieldset>
+<fieldset id="wrap-Q27"><legend><b>Q27</b> ـ مهم‌ترین ریشه مشکلات تأمین چیست؟</legend>
+<small>حداکثر ۳ گزینه</small>
+<div class="choices">
+<label><input type="checkbox" name="Q27" value="نبود داده معتبر/یکپارچه"> نبود داده معتبر/یکپارچه</label>
+<label><input type="checkbox" name="Q27" value="ضعف فرایند داخلی"> ضعف فرایند داخلی</label>
+<label><input type="checkbox" name="Q27" value="نبود ابزار مناسب"> نبود ابزار مناسب</label>
+<label><input type="checkbox" name="Q27" value="وابستگی به روابط شخصی"> وابستگی به روابط شخصی</label>
+<label><input type="checkbox" name="Q27" value="ضعف ارزیابی تأمین‌کننده"> ضعف ارزیابی تأمین‌کننده</label>
+<label><input type="checkbox" name="Q27" value="ضعف برنامه‌ریزی"> ضعف برنامه‌ریزی</label>
+<label><input type="checkbox" name="Q27" value="محدودیت نقدینگی"> محدودیت نقدینگی</label>
+<label><input type="checkbox" name="Q27" value="نوسان بازار"> نوسان بازار</label>
+<label><input type="checkbox" name="Q27" value="مشکلات لجستیکی"> مشکلات لجستیکی</label>
+<label><input type="checkbox" name="Q27" value="ضعف هماهنگی داخلی"> ضعف هماهنگی داخلی</label>
+<label><input type="checkbox" name="Q27" value="کمبود نیروی متخصص"> کمبود نیروی متخصص</label>
+<label><input type="checkbox" name="Q27" value="سایر"> سایر</label>
+</div>
+</fieldset>
+<fieldset id="wrap-Q28"><legend><b>Q28</b> ـ شدت پیامد مهم‌ترین مشکل را از ۱ تا ۵ ارزیابی کنید.</legend>
+<select id="Q28" name="Q28" required><option value="">انتخاب کنید</option>
+<option>۱ - بسیار کم</option>
+<option>۲ - کم</option>
+<option>۳ - متوسط</option>
+<option>۴ - زیاد</option>
+<option>۵ - بسیار زیاد</option>
+</select>
+</fieldset>
+<fieldset id="wrap-Q29"><legend><b>Q29</b> ـ برای حل مشکلات تأمین چه اقداماتی انجام داده‌اید؟</legend>
+<div class="choices">
+<label><input type="checkbox" name="Q29" value="توسعه فهرست تأمین‌کنندگان"> توسعه فهرست تأمین‌کنندگان</label>
+<label><input type="checkbox" name="Q29" value="افزایش تعداد استعلام"> افزایش تعداد استعلام</label>
+<label><input type="checkbox" name="Q29" value="قرارداد بلندمدت"> قرارداد بلندمدت</label>
+<label><input type="checkbox" name="Q29" value="نرم‌افزار خرید"> نرم‌افزار خرید</label>
+<label><input type="checkbox" name="Q29" value="Excel و ابزار داخلی"> Excel و ابزار داخلی</label>
+<label><input type="checkbox" name="Q29" value="بانک اطلاعات تأمین‌کنندگان"> بانک اطلاعات تأمین‌کنندگان</label>
+<label><input type="checkbox" name="Q29" value="ارزیابی تأمین‌کنندگان"> ارزیابی تأمین‌کنندگان</label>
+<label><input type="checkbox" name="Q29" value="تأمین‌کننده جایگزین"> تأمین‌کننده جایگزین</label>
+<label><input type="checkbox" name="Q29" value="استخدام متخصص"> استخدام متخصص</label>
+<label><input type="checkbox" name="Q29" value="اقدامی نکرده‌ایم"> اقدامی نکرده‌ایم</label>
+<label><input type="checkbox" name="Q29" value="سایر"> سایر</label>
+</div>
+</fieldset>
+<fieldset id="wrap-Q30"><legend><b>Q30</b> ـ رضایت شما از راهکارهای فعلی چقدر است؟</legend>
+<select id="Q30" name="Q30" required><option value="">انتخاب کنید</option>
+<option>۱ - بسیار ناراضی</option>
+<option>۲ - ناراضی</option>
+<option>۳ - متوسط</option>
+<option>۴ - راضی</option>
+<option>۵ - بسیار راضی</option>
+</select>
+</fieldset>
+</section>
+<section><h2>بلوغ دیجیتال</h2>
+<fieldset id="wrap-Q31"><legend><b>Q31</b> ـ وضعیت دیجیتالی شدن خرید و تأمین چیست؟</legend>
+<select id="Q31" name="Q31" required><option value="">انتخاب کنید</option>
+<option>عمدتاً دستی</option>
+<option>Excel و ابزار عمومی</option>
+<option>بخشی با نرم‌افزار داخلی</option>
+<option>نرم‌افزار تخصصی خرید</option>
+<option>یکپارچه با انبار و مالی</option>
+<option>در حال پیاده‌سازی/ارتقا</option>
+</select>
+</fieldset>
+<fieldset id="wrap-Q32"><legend><b>Q32</b> ـ محدودیت ابزارهای فعلی چیست؟</legend>
+<small>حداکثر ۳ گزینه</small>
+<div class="choices">
+<label><input type="checkbox" name="Q32" value="نبود داده یکپارچه تأمین‌کنندگان"> نبود داده یکپارچه تأمین‌کنندگان</label>
+<label><input type="checkbox" name="Q32" value="ضعف استعلام/مقایسه"> ضعف استعلام/مقایسه</label>
+<label><input type="checkbox" name="Q32" value="نبود سوابق عملکرد"> نبود سوابق عملکرد</label>
+<label><input type="checkbox" name="Q32" value="نبود گزارش تحلیلی"> نبود گزارش تحلیلی</label>
+<label><input type="checkbox" name="Q32" value="دشواری استفاده"> دشواری استفاده</label>
+<label><input type="checkbox" name="Q32" value="نبود پیگیری سفارش"> نبود پیگیری سفارش</label>
+<label><input type="checkbox" name="Q32" value="عدم اتصال به سیستم‌ها"> عدم اتصال به سیستم‌ها</label>
+<label><input type="checkbox" name="Q32" value="هزینه بالا"> هزینه بالا</label>
+<label><input type="checkbox" name="Q32" value="نبود امکانات لازم"> نبود امکانات لازم</label>
+<label><input type="checkbox" name="Q32" value="رضایت داریم"> رضایت داریم</label>
+<label><input type="checkbox" name="Q32" value="سایر"> سایر</label>
+</div>
+</fieldset>
+<fieldset id="wrap-Q33"><legend><b>Q33</b> ـ آمادگی سازمان برای استفاده از راهکار جدید چقدر است؟</legend>
+<select id="Q33" name="Q33" required><option value="">انتخاب کنید</option>
+<option>بسیار زیاد؛ به دنبال راهکاریم</option>
+<option>زیاد؛ با اثبات کارایی</option>
+<option>متوسط؛ ابتدا پایلوت</option>
+<option>کم؛ تغییر دشوار است</option>
+<option>فعلاً برنامه‌ای نداریم</option>
+</select>
+</fieldset>
+</section>
+<section><h2>اولویت تجاری</h2>
+<fieldset id="wrap-Q34"><legend><b>Q34</b> ـ اگر فقط یک مشکل حل شود، کدام را انتخاب می‌کنید؟</legend>
+<select id="Q34" name="Q34" required><option value="">انتخاب کنید</option>
+<option>شناسایی تأمین‌کننده معتبر</option>
+<option>ارزیابی و اعتبارسنجی</option>
+<option>استعلام ساختاریافته</option>
+<option>مقایسه پیشنهادها</option>
+<option>کاهش هزینه خرید</option>
+<option>کاهش زمان تأمین</option>
+<option>پیگیری سفارش/تحویل</option>
+<option>مدیریت موجودی/ظرفیت</option>
+<option>ارزیابی عملکرد</option>
+<option>کاهش وابستگی</option>
+<option>مدیریت ریسک/جایگزین</option>
+<option>سایر</option>
+</select>
+</fieldset>
+<fieldset id="wrap-Q35"><legend><b>Q35</b> ـ برای حل مشکل چه رویکردی را انتخاب می‌کنید؟</legend>
+<select id="Q35" name="Q35" required><option value="">انتخاب کنید</option>
+<option>امکانات و نیروهای داخلی</option>
+<option>خرید/ارتقای نرم‌افزار فعلی</option>
+<option>اشتراک سامانه جدید</option>
+<option>پایلوت و سپس تصمیم</option>
+<option>برون‌سپاری</option>
+<option>فعلاً اقدامی نمی‌کنیم</option>
+<option>هنوز تصمیم نداریم</option>
+</select>
+</fieldset>
+<fieldset id="wrap-Q36"><legend><b>Q36</b> ـ آیا تاکنون برای حل مشکلات مشابه هزینه کرده‌اید؟</legend>
+<div class="choices">
+<label><input type="checkbox" name="Q36" value="خرید نرم‌افزار"> خرید نرم‌افزار</label>
+<label><input type="checkbox" name="Q36" value="مشاوره/خدمات تخصصی"> مشاوره/خدمات تخصصی</label>
+<label><input type="checkbox" name="Q36" value="استخدام/واحد تخصصی"> استخدام/واحد تخصصی</label>
+<label><input type="checkbox" name="Q36" value="توسعه سیستم داخلی"> توسعه سیستم داخلی</label>
+<label><input type="checkbox" name="Q36" value="هزینه مستقیمی نکرده‌ایم"> هزینه مستقیمی نکرده‌ایم</label>
+<label><input type="checkbox" name="Q36" value="اطلاع ندارم"> اطلاع ندارم</label>
+</div>
+</fieldset>
+<fieldset id="wrap-Q37"><legend><b>Q37</b> ـ در صورت اثبات بازدهی، وضعیت بودجه چگونه است؟</legend>
+<select id="Q37" name="Q37" required><option value="">انتخاب کنید</option>
+<option>بودجه مشخص و آماده</option>
+<option>امکان تخصیص با توجیه اقتصادی</option>
+<option>نیازمند تأیید مدیریت ارشد</option>
+<option>ابتدا پایلوت لازم است</option>
+<option>فعلاً بودجه نداریم</option>
+<option>نامشخص</option>
+</select>
+</fieldset>
+<fieldset id="wrap-Q38"><legend><b>Q38</b> ـ تصمیم‌گیرنده نهایی خرید راهکار چه کسی است؟</legend>
+<select id="Q38" name="Q38" required><option value="">انتخاب کنید</option>
+<option>مدیرعامل</option>
+<option>مدیر خرید/بازرگانی</option>
+<option>مدیر فناوری اطلاعات</option>
+<option>مدیر مالی</option>
+<option>کمیته مدیریت</option>
+<option>تصمیم مشترک چند واحد</option>
+<option>سایر</option>
+</select>
+</fieldset>
+</section>
+<section><h2>تجربه واقعی</h2>
+<fieldset id="wrap-Q39"><legend><b>Q39</b> ـ آخرین مشکل جدی تأمین در سه ماه گذشته چه بوده است؟</legend>
+<select id="Q39" name="Q39" required><option value="">انتخاب کنید</option>
+<option>تأخیر تحویل</option>
+<option>نیافتن تأمین‌کننده</option>
+<option>قیمت نامناسب/افزایش قیمت</option>
+<option>کیفیت نامناسب</option>
+<option>عدم پاسخ‌گویی</option>
+<option>ناتوانی در انجام تعهد</option>
+<option>پرداخت/تسویه</option>
+<option>نبود موجودی</option>
+<option>سایر</option>
+<option>مشکل جدی نداشته‌ایم</option>
+</select>
+</fieldset>
+<fieldset id="wrap-Q40" data-cond="experience" hidden><legend><b>Q40</b> ـ نمونه واقعی را شرح دهید: چه اتفاقی افتاد و چه پیامدی داشت؟</legend>
+<small>اگر Q39 «مشکل جدی نداشته‌ایم» نیست</small>
+<textarea id="Q40" rows="3" placeholder="پاسخ اختیاری"></textarea>
+</fieldset>
+<fieldset id="wrap-Q41"><legend><b>Q41</b> ـ مهم‌ترین تغییری که در فرایند تأمین می‌خواهید چیست؟</legend>
+<small>اختیاری</small>
+<textarea id="Q41" rows="3" placeholder="پاسخ اختیاری"></textarea>
+</fieldset>
+</section>
+<section><h2>پیگیری</h2>
+<fieldset id="wrap-Q42"><legend><b>Q42</b> ـ آیا برای مصاحبه ۲۰ دقیقه‌ای تکمیلی تمایل دارید؟</legend>
+<select id="Q42" name="Q42" required><option value="">انتخاب کنید</option>
+<option>بله</option>
+<option>خیر</option>
+</select>
+</fieldset>
+<fieldset id="wrap-Q43" data-cond="contact" hidden><legend><b>Q43</b> ـ نام و راه ارتباطی برای هماهنگی مصاحبه (اختیاری)</legend>
+<small>فقط اگر Q42 = بله</small>
+<textarea id="Q43" rows="3" placeholder="پاسخ اختیاری"></textarea>
+</fieldset>
+</section>
+<div class="actions"><button class="primary" type="submit">ثبت و دریافت فایل Excel (CSV)</button><button class="secondary" type="button" id="reset">پاک کردن فرم</button></div></form>
+<div class="done" id="done"><b>پاسخ‌ها آماده شد.</b><p>فایل CSV دانلود شده است. آن را با Excel باز کنید. برای تجمیع، هر پاسخ را به‌عنوان یک ردیف جدید به شیت «پاسخ‌ها» در فایل الگوی تحلیل اضافه کنید.</p></div>
+</main><script>
+const f=document.getElementById('f'),labels={"Q01": "زمینه فعالیت سازمان چیست؟", "Q02": "تعداد کارکنان سازمان چقدر است؟", "Q03": "نقش شما در سازمان چیست؟", "Q04": "میزان ارتباط مستقیم شما با تصمیمات خرید و تأمین چقدر است؟", "Q05": "تعداد درخواست خرید ماهانه سازمان چقدر است؟", "Q06": "تعداد تأمین‌کنندگان فعال سازمان چقدر است؟", "Q07": "در کدام مراحل تأمین مشکل دارید؟", "Q08": "سه مشکل مهم سازمان در تأمین کدام‌اند؟", "Q09": "مشکلات اصلی با چه فراوانی رخ می‌دهند؟", "Q10": "شدت اختلال ناشی از مشکلات تأمین چقدر است؟", "Q11": "در سه ماه گذشته چند بار مشکل جدی تأمین داشته‌اید؟", "Q12": "در یافتن و انتخاب تأمین‌کننده جدید چه مشکلاتی دارید؟", "Q13": "چه اطلاعاتی درباره تأمین‌کننده به‌سختی به دست می‌آید؟", "Q14": "وابستگی سازمان به تأمین‌کنندگان محدود چقدر است؟", "Q15": "اگر تأمین‌کننده اصلی نتواند تأمین کند چه می‌شود؟", "Q16": "عملکرد تأمین‌کنندگان را چگونه ارزیابی می‌کنید؟", "Q17": "برای هر درخواست معمولاً از چند تأمین‌کننده استعلام می‌گیرید؟", "Q18": "در دریافت و مقایسه پیشنهادها چه مشکلاتی دارید؟", "Q19": "پیشنهادها را از چه کانال‌هایی دریافت می‌کنید؟", "Q20": "از ثبت درخواست تا مقایسه پیشنهادها چقدر زمان می‌برد؟", "Q21": "مهم‌ترین معیارهای انتخاب تأمین‌کننده چیست؟", "Q22": "در سفارش و تحویل با چه مشکلاتی مواجه هستید؟", "Q23": "مهم‌ترین علت تأخیر تأمین چیست؟", "Q24": "وضعیت پیگیری سفارش‌ها چگونه است؟", "Q25": "مشکلات تأمین چه هزینه‌هایی ایجاد می‌کنند؟", "Q26": "هزینه مشکلات تأمین چه سهمی از هزینه خرید/عملیات دارد؟", "Q27": "مهم‌ترین ریشه مشکلات تأمین چیست؟", "Q28": "شدت پیامد مهم‌ترین مشکل را از ۱ تا ۵ ارزیابی کنید.", "Q29": "برای حل مشکلات تأمین چه اقداماتی انجام داده‌اید؟", "Q30": "رضایت شما از راهکارهای فعلی چقدر است؟", "Q31": "وضعیت دیجیتالی شدن خرید و تأمین چیست؟", "Q32": "محدودیت ابزارهای فعلی چیست؟", "Q33": "آمادگی سازمان برای استفاده از راهکار جدید چقدر است؟", "Q34": "اگر فقط یک مشکل حل شود، کدام را انتخاب می‌کنید؟", "Q35": "برای حل مشکل چه رویکردی را انتخاب می‌کنید؟", "Q36": "آیا تاکنون برای حل مشکلات مشابه هزینه کرده‌اید؟", "Q37": "در صورت اثبات بازدهی، وضعیت بودجه چگونه است؟", "Q38": "تصمیم‌گیرنده نهایی خرید راهکار چه کسی است؟", "Q39": "آخرین مشکل جدی تأمین در سه ماه گذشته چه بوده است؟", "Q40": "نمونه واقعی را شرح دهید: چه اتفاقی افتاد و چه پیامدی داشت؟", "Q41": "مهم‌ترین تغییری که در فرایند تأمین می‌خواهید چیست؟", "Q42": "آیا برای مصاحبه ۲۰ دقیقه‌ای تکمیلی تمایل دارید؟", "Q43": "نام و راه ارتباطی برای هماهنگی مصاحبه (اختیاری)"},types={"Q01": "s", "Q02": "s", "Q03": "s", "Q04": "s", "Q05": "s", "Q06": "s", "Q07": "m", "Q08": "m", "Q09": "s", "Q10": "s", "Q11": "s", "Q12": "m", "Q13": "m", "Q14": "s", "Q15": "s", "Q16": "s", "Q17": "s", "Q18": "m", "Q19": "m", "Q20": "s", "Q21": "m", "Q22": "m", "Q23": "s", "Q24": "s", "Q25": "m", "Q26": "s", "Q27": "m", "Q28": "s", "Q29": "m", "Q30": "s", "Q31": "s", "Q32": "m", "Q33": "s", "Q34": "s", "Q35": "s", "Q36": "m", "Q37": "s", "Q38": "s", "Q39": "s", "Q40": "t", "Q41": "t", "Q42": "s", "Q43": "t"},limits={"Q08": 3, "Q13": 4, "Q21": 4, "Q25": 4, "Q27": 3, "Q32": 3};
+function checked(id){return [...f.querySelectorAll('input[name="'+id+'"]:checked')].map(x=>x.value)}
+function refresh(){let hasDelay=checked('Q22').includes('تأخیر تحویل');document.querySelector('[data-cond="delay"]').hidden=!hasDelay;document.getElementById('Q23').required=hasDelay;let q39=document.getElementById('Q39').value;document.querySelector('[data-cond="experience"]').hidden=!q39||q39==='مشکل جدی نداشته‌ایم';document.querySelector('[data-cond="contact"]').hidden=document.getElementById('Q42').value!=='بله';}
+function progress(){let req=[...f.querySelectorAll('select[required]')].filter(x=>!x.closest('fieldset').hidden);let done=req.filter(x=>x.value).length,p=req.length?Math.round(done/req.length*100):0;document.getElementById('pct').textContent=p.toLocaleString('fa-IR')+'٪';document.getElementById('bar').style.width=p+'%';}
+f.addEventListener('change',e=>{if(e.target.type==='checkbox'&&limits[e.target.name]&&checked(e.target.name).length>limits[e.target.name]){e.target.checked=false;alert('حداکثر '+limits[e.target.name]+' گزینه مجاز است.');}refresh();progress();});
+f.addEventListener('input',progress);
+document.getElementById('reset').onclick=()=>{if(confirm('تمام پاسخ‌ها پاک شوند؟')){f.reset();refresh();progress();document.getElementById('done').style.display='none';}};
+function csv(v){return '"'+String(v??'').replace(/"/g,'""')+'"';}
+f.onsubmit=e=>{e.preventDefault();refresh();if(!f.reportValidity())return;let keys=Object.keys(labels),values=keys.map(k=>{let w=document.getElementById('wrap-'+k);if(w&&w.hidden)return '';if(types[k]==='m')return checked(k).join('؛ ');let el=document.getElementById(k);return el?el.value:'';});let header=['تاریخ ثبت',...keys.map(k=>k+' - '+labels[k])],row=[new Date().toLocaleString('fa-IR'),...values];let content='\ufeff'+header.map(csv).join(',')+'\r\n'+row.map(csv).join(',');let blob=new Blob([content],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='O2BAN_Survey_Response.csv';a.click();URL.revokeObjectURL(url);document.getElementById('done').style.display='block';document.getElementById('done').scrollIntoView({behavior:'smooth'});};
+refresh();progress();
+</script></body></html>

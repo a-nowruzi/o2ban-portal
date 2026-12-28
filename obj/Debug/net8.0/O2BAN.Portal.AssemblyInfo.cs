@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("O2BAN.Portal")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fde86818e1afbb254a4ef7a468b01891531ecace")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+03115a3e32bf69ab71778f2fc4000157868072c7")]
 [assembly: System.Reflection.AssemblyProductAttribute("O2BAN.Portal")]
 [assembly: System.Reflection.AssemblyTitleAttribute("O2BAN.Portal")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

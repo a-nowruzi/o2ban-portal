@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.RateLimiting;
 using System.Text.Json;
 using Microsoft.AspNetCore.Mvc;
 using O2BAN.Portal.Data;
@@ -9,7 +10,7 @@ namespace O2BAN.Portal.Controllers;
 [ApiController]
 public class SurveyController(AppDbContext db, QuestionCatalog catalog) : ControllerBase
 {
-    [HttpPost("/api/survey/submit")]
+    [HttpPost("/api/survey/submit"), EnableRateLimiting("survey-submit")]
     [RequestSizeLimit(100_000)]
     public async Task<IActionResult> Submit([FromBody] SubmitRequest request, CancellationToken ct)
     {

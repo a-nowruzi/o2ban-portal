@@ -43,6 +43,14 @@ public class AdminController(IConfiguration config, AnalysisService analysis) : 
     public async Task<IActionResult> Analysis(CancellationToken ct) =>
         Ok(await analysis.BuildAsync(ct));
 
+    [Authorize(Roles = "Administrator"), HttpGet("/api/admin/interview-leads")]
+    public async Task<IActionResult> InterviewLeads(CancellationToken ct) =>
+        Ok(await analysis.GetInterviewLeadsAsync(ct));
+
+    [Authorize(Roles = "Administrator"), HttpGet("/api/admin/qualitative-responses")]
+    public async Task<IActionResult> QualitativeResponses(CancellationToken ct) =>
+        Ok(await analysis.GetQualitativeResponsesAsync(ct));
+
     [Authorize(Roles = "Administrator"), HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> Logout()
     {
