@@ -1,0 +1,10 @@
+@{ ViewData["Title"]="پرسش‌نامه زنجیره تأمین"; }
+<main class="shell">
+<header class="hero"><div class="brand">O2BAN <span>INTELLIGENT BUSINESS ECOSYSTEM</span></div><div class="hero-inner"><div><div class="eyebrow">SUPPLY CHAIN INTELLIGENCE · SURVEY 2.0</div><h1>مسائل واقعی زنجیره تأمین<br/><em>را بهتر بشناسیم.</em></h1><p>پرسش‌نامه تخصصی شناسایی چالش‌ها و اولویت‌بندی فرصت‌های بهبود فرایند تأمین</p></div><div class="hero-mark">O<span>2</span>BAN</div></div><div class="hero-foot"><span>زمان تقریبی تکمیل: ۸ تا ۱۲ دقیقه</span><span>اطلاعات شما محرمانه و برای تحلیل تجمیعی استفاده می‌شود.</span></div></header>
+<section class="intro panel"><div class="intro-icon">◎</div><div><h2>راهنمای پاسخ‌گویی</h2><p>لطفاً بر اساس تجربه واقعی سه تا شش ماه اخیر پاسخ دهید. سؤال‌های چندانتخابی امکان انتخاب چند گزینه دارند و پرسش‌های شرطی متناسب با پاسخ شما نمایش داده می‌شوند. فیلدهای ستاره‌دار الزامی هستند.</p></div></section>
+<div class="progress-card panel"><div class="progress-meta"><b>پیشرفت تکمیل پرسش‌نامه</b><span id="progressText">۰٪</span></div><div class="progress-track"><i id="progressBar"></i></div></div>
+<form id="surveyForm" novalidate><div id="questionSections"><div class="loading">در حال بارگذاری پرسش‌نامه…</div></div>
+<div class="submit-panel panel"><div><h2>از مشارکت شما سپاسگزاریم</h2><p>پاسخ‌ها به‌صورت امن در سامانه ثبت و در تحلیل تجمیعی استفاده می‌شوند.</p></div><button class="btn btn-primary" type="submit" id="submitBtn">ثبت نهایی پاسخ‌ها <span>←</span></button><button class="btn btn-ghost" type="reset">پاک کردن فرم</button><div id="formMessage" role="status"></div></div></form>
+<footer>© O2BAN · Intelligent Business Ecosystem</footer>
+</main>
+@section Scripts { <script src="~/js/survey.js" asp-append-version="true"></script> }

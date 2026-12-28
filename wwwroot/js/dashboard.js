@@ -1,0 +1,8 @@
+(async function(){
+const err=document.getElementById('dashboardError');try{const r=await fetch('/api/admin/analysis');if(r.status===401||r.status===302)throw Error('نشست مدیر پایان یافته است. دوباره وارد شوید.');if(!r.ok)throw Error('دریافت گزارش ناموفق بود.');const d=await r.json();const n=x=>new Intl.NumberFormat('fa-IR').format(x??0);document.getElementById('kpis').innerHTML=[['کل پاسخ‌ها',d.totalResponses],['کدهای سازمان مستقل',d.independentOrganizations],['علاقه‌مند به مصاحبه',d.interviewInterested]].map(x=>`<div class="panel kpi"><small>${x[0]}</small><strong>${n(x[1])}</strong></div>`).join('');
+document.getElementById('problemRows').innerHTML=d.problems.map(p=>`<tr><td>${p.code}</td><td>${p.domain}</td><td>${p.definition}</td><td>${n(p.affectedResponses)}</td><td>${p.prevalencePercent==null?'—':n(p.prevalencePercent)+'٪'}</td><td><span class="score">${p.weightedScore==null?'—':n(p.weightedScore)}</span></td></tr>`).join('');
+bars('topProblems',d.topReportedProblems);bars('priorities',d.priorityChoices);bars('sectors',d.sectorDistribution);bars('budgets',d.budgetReadiness);
+}catch(e){err.textContent=e.message;}
+function bars(id,items){const el=document.getElementById(id);if(!items?.length){el.innerHTML='<p class="muted">هنوز داده‌ای برای نمایش وجود ندارد.</p>';return;}const max=Math.max(...items.map(x=>x.count));el.innerHTML=items.slice(0,10).map(x=>`<div class="bar-row"><div class="bar-label"><span>${esc(x.label)}</span><span>${n(x.count)}</span></div><div class="mini-track"><i style="width:${x.count/max*100}%"></i></div></div>`).join('');}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+})();

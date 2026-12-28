@@ -1,12 +1,14 @@
-FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
-WORKDIR /src
-COPY src/MarketResearchPortal.Web/*.csproj ./app/
-RUN dotnet restore ./app/*.csproj
-COPY src/MarketResearchPortal.Web/ ./app/
-WORKDIR /src/app
-RUN dotnet publish -c Release -o /out
-FROM mcr.microsoft.com/dotnet/aspnet:10.0
+FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS base
 WORKDIR /app
-COPY --from=build /out .
 EXPOSE 8086
-ENTRYPOINT ["dotnet","MarketResearchPortal.Web.dll"]
+ENV ASPNETCORE_URLS=http://+:8086
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+WORKDIR /src
+COPY ["O2BAN.Portal.csproj", "./"]
+RUN dotnet restore "O2BAN.Portal.csproj"
+COPY . .
+RUN dotnet publish "O2BAN.Portal.csproj" -c Release -o /app/publish /p:UseAppHost=false
+FROM base AS final
+WORKDIR /app
+COPY --from=build /app/publish .
+ENTRYPOINT ["dotnet", "O2BAN.Portal.dll"]
