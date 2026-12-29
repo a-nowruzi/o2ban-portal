@@ -3,8 +3,9 @@ using Microsoft.EntityFrameworkCore;
 using O2BanSurvey;
 
 var builder = WebApplication.CreateBuilder(args);
-var connectionString = builder.Configuration.GetConnectionString("MariaDb")
-    ?? throw new InvalidOperationException("ConnectionStrings:MariaDb is required in appsettings.json.");
+var connectionString = builder.Configuration.GetConnectionString("MariaDb");
+if (string.IsNullOrWhiteSpace(connectionString))
+    throw new InvalidOperationException("Configure ConnectionStrings__MariaDb with a MariaDB connection string before starting the application.");
 var serverVersionText = builder.Configuration["Database:ServerVersion"] ?? "10.11";
 var serverVersion = new MariaDbServerVersion(Version.Parse(serverVersionText));
 builder.Services.AddDbContext<SurveyDbContext>(options => options.UseMySql(connectionString, serverVersion));
